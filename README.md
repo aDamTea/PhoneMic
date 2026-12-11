@@ -2,6 +2,13 @@
 
 PhoneMic turns an Android phone into a microphone for a Windows PC, over Wi-Fi, USB, Wi-Fi Direct or Bluetooth. The phone records, encrypts and streams its microphone; the PC plays the sound into a virtual audio cable, which other programs (Discord, Zoom, OBS, ...) use as a microphone. Both apps must be the same version.
 
+<table>
+  <tr>
+    <td><img src="pc_example.gif" alt="PhoneMic on Windows" height="420"></td>
+    <td><img src="phone_example.gif" alt="PhoneMic on Android" height="420"></td>
+  </tr>
+</table>
+
 ## Repository
 
 | Folder | What |
