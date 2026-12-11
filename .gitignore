@@ -1,0 +1,36 @@
+# PhoneMic - files that are never committed.
+
+# Build output
+bin/
+obj/
+dist/
+build/
+*.log
+__pycache__/
+
+# IDEs
+.vs/
+.idea/
+*.iml
+*.user
+*.suo
+.vscode/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+local.properties
+PhoneMicAndroid/app/release/
+*.apk
+*.aab
+
+# Signing secrets: the release key and its passwords stay on your own machine.
+*.jks
+*.keystore
+keystore.properties
+
+# adb: copied from the Android SDK by build.bat on the build machine (about 10 MB of binaries)
+PhoneMicWindows/drivers/adb/
+
+# The Windows app's own settings, if one ever lands here (it holds pairing keys)
+settings.json

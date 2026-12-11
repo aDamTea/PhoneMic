@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <UseWPF>true</UseWPF>
+    <!-- Windows Forms is used only for the tray icon -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PhoneMic</AssemblyName>
+    <RootNamespace>PhoneMic</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+
+    <!-- One exe that uses the .NET Desktop Runtime installed on the PC (8 or newer, see RollForward) instead
+         of carrying its own copy: about 40 MB instead of 234 MB. Without the runtime, Windows shows a message
+         with the download link when PhoneMic or its installer starts. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Startup speed: PhoneMic's own code precompiled -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <TieredPGO>true</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="Concentus" Version="1.1.7" />
+    <!-- RNNoise (Xiph, BSD): neural-network noise suppression, with its native library -->
+    <PackageReference Include="YellowDogMan.RRNoise.NET" Version="0.1.9" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <!-- QR code for quick connect (MIT) -->
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Virtual audio cable (Unitra.Mic.Driver, MIT), Microsoft-signed package; PhoneMic installs it on request -->
+    <EmbeddedResource Include="drivers\cable\*" LogicalName="cable/%(Filename)%(Extension)" />
+    <!-- adb (Android SDK Platform-Tools, unmodified) for USB mode on PCs without Android tools; staged by build.bat -->
+    <EmbeddedResource Include="drivers\adb\*" LogicalName="adb/%(Filename)%(Extension)" />
+    <!-- WebRTC's echo canceller (AEC3, BSD) with PhoneMic's C bridge; built by native\build-aec.sh -->
+    <EmbeddedResource Include="native\PhoneMicAec.dll" LogicalName="native/PhoneMicAec.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Windows API projection is large and only a few calls of it are used (Bluetooth, mDNS):
+         precompiling it would add tens of megabytes for no noticeable gain -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ..\PhoneMicTests checks the playback queue and the sound effects directly -->
+    <InternalsVisibleTo Include="PhoneMicTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep WPF type names unambiguous -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>

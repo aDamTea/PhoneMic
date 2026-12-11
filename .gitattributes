@@ -1,0 +1,20 @@
+# Text files are stored with LF line endings.
+* text=auto eol=lf
+
+# Windows batch files need CRLF for cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# The driver package is Microsoft-signed: the catalog (.cat) holds hashes of the .inf and .sys exactly as
+# they are, so git must never touch their line endings.
+*.inf -text
+*.cat binary
+*.sys binary
+
+# Other binaries
+*.dll binary
+*.exe binary
+*.jar binary
+*.ico binary
+*.png binary
+*.jks binary

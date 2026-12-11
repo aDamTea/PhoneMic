@@ -1,0 +1,100 @@
+<Window x:Class="PhoneMic.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PhoneMic" Width="540" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource OnSurface}"
+        FontFamily="Bahnschrift, Segoe UI Variable Text, Segoe UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <!--
+        PhoneMic for Windows - the installer / uninstaller window (behaviour in SetupWindow.xaml.cs).
+        One window, two panels: InstallPanel (folder, shortcuts, start with Windows, driver) and
+        UninstallPanel (remove the driver, remove settings and log); the code shows the one for its mode.
+    -->
+    <StackPanel Margin="18,16,18,18">
+
+        <!-- Header: app badge, title, what is about to happen -->
+        <DockPanel Margin="2,0,0,16">
+            <Border DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="{DynamicResource RadiusCard}" Background="{DynamicResource Primary}">
+                <Path Data="{StaticResource IconMic}" Fill="{DynamicResource OnPrimary}" Width="30" Height="30" Stretch="Uniform"/>
+            </Border>
+            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Install: where and what -->
+        <StackPanel x:Name="InstallPanel">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource S_SetupFolder}" Style="{StaticResource Label}" Margin="2,0,0,8"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Height="36" MinWidth="96"
+                                Content="{DynamicResource S_SetupBrowse}" Style="{StaticResource TonalButton}" Click="Browse_Click"/>
+                        <TextBox x:Name="FolderBox" Height="36"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                <StackPanel>
+                    <CheckBox x:Name="DesktopCheck" Style="{StaticResource Switch}" Margin="2,0,0,0">
+                        <TextBlock Text="{DynamicResource S_SetupDesktop}"/>
+                    </CheckBox>
+                    <CheckBox x:Name="StartMenuCheck" Style="{StaticResource Switch}" Margin="2,12,0,0">
+                        <TextBlock Text="{DynamicResource S_SetupStartMenu}"/>
+                    </CheckBox>
+                    <CheckBox x:Name="StartupCheck" Style="{StaticResource Switch}" Margin="2,12,0,0">
+                        <TextBlock Text="{DynamicResource S_StartWithWindows}"/>
+                    </CheckBox>
+                    <CheckBox x:Name="DriverCheck" Style="{StaticResource Switch}" Margin="2,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource S_SetupDriver}"/>
+                            <TextBlock Text="{DynamicResource S_SetupDriverDesc}" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="LaunchCheck" Style="{StaticResource Switch}" Margin="2,12,0,0">
+                        <TextBlock Text="{DynamicResource S_SetupLaunch}"/>
+                    </CheckBox>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Uninstall: what else to take away -->
+        <StackPanel x:Name="UninstallPanel" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <CheckBox x:Name="RemoveDriverCheck" Style="{StaticResource Switch}" Margin="2,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource S_UnDriver}"/>
+                            <TextBlock Text="{DynamicResource S_UnDriverDesc}" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="RemoveDataCheck" Style="{StaticResource Switch}" Margin="2,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource S_UnData}"/>
+                            <TextBlock Text="{DynamicResource S_UnDataDesc}" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Progress and result -->
+        <ProgressBar x:Name="Progress" Height="6" Minimum="0" Maximum="100" Margin="2,16,2,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="StatusText" Margin="2,10,2,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+        <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="ActionBtn" Grid.Column="0" Height="40" FontSize="15" FontWeight="SemiBold"
+                    Style="{StaticResource FilledButton}" Click="Action_Click"/>
+            <Button x:Name="CancelBtn" Grid.Column="2" Height="40" MinWidth="110" Content="{DynamicResource S_SetupCancel}"
+                    Style="{StaticResource TonalButton}" Click="Cancel_Click"/>
+        </Grid>
+    </StackPanel>
+</Window>

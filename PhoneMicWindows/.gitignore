@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+dist/
+build.log
+install.log
+# adb is copied here from the Android SDK by build.bat
+drivers/adb/

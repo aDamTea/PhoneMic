@@ -1,0 +1,4 @@
+<resources>
+    <!-- Dark system theme: a dark window behind the app, so nothing white flashes at launch -->
+    <style name="Theme.PhoneMic" parent="android:Theme.Material.NoActionBar" />
+</resources>

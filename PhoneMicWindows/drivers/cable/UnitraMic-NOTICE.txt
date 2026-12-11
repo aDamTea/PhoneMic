@@ -1,0 +1,9 @@
+PhoneMic ships the Microsoft-signed "Unitra Virtual Audio Cable" driver package unchanged
+(VirtualAudioDriver.inf, VirtualAudioDriver.sys, virtualaudiodriver.cat).
+
+  Project:  https://github.com/unitra-ai/Unitra.Mic.Driver
+  Licence:  MIT; based on VirtualDrivers/Virtual-Audio-Driver and JannesP/AudioMirror (MIT) and on
+            Microsoft sample code (MS-PL). Full texts: LICENSE and THIRD_PARTY_NOTICES.md in the project.
+
+It adds the "Unitra Speaker" and "Unitra Microphone" devices: what PhoneMic plays into the speaker,
+other programs record from the microphone.
